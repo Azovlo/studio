@@ -70,21 +70,22 @@ export function ProjectPlanner() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline">Идея проекта</CardTitle>
-          <CardDescription>
+          <CardTitle className="font-headline text-card-foreground">Идея проекта</CardTitle>
+          <CardDescription className="text-card-foreground/80">
             Опишите свой проект, и мы сгенерируем для вас план.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form action={formAction} className="space-y-6">
             <div className="grid w-full gap-1.5">
-              <Label htmlFor="projectIdea">Ваша гениальная идея</Label>
+              <Label htmlFor="projectIdea" className="text-card-foreground/90">Ваша гениальная идея</Label>
               <Textarea
                 placeholder="например, мобильное приложение для отслеживания привычек чтения и обмена рекомендациями книг с друзьями."
                 id="projectIdea"
                 name="projectIdea"
                 required
                 rows={8}
+                className="bg-white/10 placeholder:text-card-foreground/60"
               />
             </div>
             <SubmitButton />
@@ -95,8 +96,8 @@ export function ProjectPlanner() {
       <Card className="min-h-[445px] flex flex-col">
         <CardHeader className="flex flex-row items-center justify-between">
             <div>
-                <CardTitle className="font-headline">Сгенерированный план</CardTitle>
-                <CardDescription>
+                <CardTitle className="font-headline text-card-foreground">Сгенерированный план</CardTitle>
+                <CardDescription className="text-card-foreground/80">
                     Предварительный просмотр вашего плана проекта.
                 </CardDescription>
             </div>
@@ -111,7 +112,7 @@ export function ProjectPlanner() {
             </Button>
         </CardHeader>
         <CardContent className="flex-grow">
-            <div className="border rounded-lg p-4 h-full overflow-y-auto bg-background/50">
+            <div className="border rounded-lg p-4 h-full overflow-y-auto bg-black/10">
                 <MarkdownPreview content={markdownContent} />
             </div>
         </CardContent>
