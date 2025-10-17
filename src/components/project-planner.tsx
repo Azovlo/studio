@@ -1,7 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
-import { useEffect, useState } from 'react';
+import { useActionState, useEffect, useState } from 'react';
+import { useFormStatus } from 'react-dom';
 import type { ActionState } from '@/app/actions';
 import { generatePlanAction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
@@ -35,7 +35,7 @@ function SubmitButton() {
 
 export function ProjectPlanner() {
   const initialState: ActionState = { markdown: null, error: null, key: 0 };
-  const [state, formAction] = useFormState(generatePlanAction, initialState);
+  const [state, formAction] = useActionState(generatePlanAction, initialState);
 
   const [markdownContent, setMarkdownContent] = useState('');
   const { toast } = useToast();
