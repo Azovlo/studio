@@ -10,7 +10,7 @@ export interface ActionState {
 }
 
 const schema = z.object({
-  projectIdea: z.string().min(10, { message: 'Please provide a more detailed project idea (at least 10 characters).' }),
+  projectIdea: z.string().min(10, { message: 'Пожалуйста, опишите идею проекта подробнее (минимум 10 символов).' }),
 });
 
 export async function generatePlanAction(
@@ -24,7 +24,7 @@ export async function generatePlanAction(
   if (!validatedFields.success) {
     return {
       markdown: null,
-      error: validatedFields.error.flatten().fieldErrors.projectIdea?.join(', ') ?? 'Invalid input.',
+      error: validatedFields.error.flatten().fieldErrors.projectIdea?.join(', ') ?? 'Неверный ввод.',
       key: Math.random(),
     };
   }
@@ -37,7 +37,7 @@ export async function generatePlanAction(
     if (!result || !result.markdownPlan) {
         return { 
             markdown: null, 
-            error: 'Failed to generate a plan. The AI returned an empty response.',
+            error: 'Не удалось сгенерировать план. ИИ вернул пустой ответ.',
             key: Math.random(),
         };
     }
@@ -51,7 +51,7 @@ export async function generatePlanAction(
     console.error(e);
     return { 
         markdown: null, 
-        error: 'An unexpected error occurred while generating the plan. Please try again.',
+        error: 'Произошла непредвиденная ошибка при генерации плана. Пожалуйста, попробуйте еще раз.',
         key: Math.random(),
     };
   }

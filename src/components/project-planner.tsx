@@ -21,12 +21,12 @@ function SubmitButton() {
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Generating...
+          Генерация...
         </>
       ) : (
         <>
           <Sparkles className="mr-2 h-4 w-4" />
-          Generate Plan
+          Сгенерировать план
         </>
       )}
     </Button>
@@ -47,7 +47,7 @@ export function ProjectPlanner() {
     if (state.error) {
       toast({
         variant: 'destructive',
-        title: 'Error',
+        title: 'Ошибка',
         description: state.error,
       });
     }
@@ -70,17 +70,17 @@ export function ProjectPlanner() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline">Project Idea</CardTitle>
+          <CardTitle className="font-headline">Идея проекта</CardTitle>
           <CardDescription>
-            Describe your project, and we'll generate a plan for you.
+            Опишите свой проект, и мы сгенерируем для вас план.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form action={formAction} className="space-y-6">
             <div className="grid w-full gap-1.5">
-              <Label htmlFor="projectIdea">Your brilliant idea</Label>
+              <Label htmlFor="projectIdea">Ваша гениальная идея</Label>
               <Textarea
-                placeholder="e.g., A mobile app to track personal reading habits and share book recommendations with friends."
+                placeholder="например, мобильное приложение для отслеживания привычек чтения и обмена рекомендациями книг с друзьями."
                 id="projectIdea"
                 name="projectIdea"
                 required
@@ -95,9 +95,9 @@ export function ProjectPlanner() {
       <Card className="min-h-[445px] flex flex-col">
         <CardHeader className="flex flex-row items-center justify-between">
             <div>
-                <CardTitle className="font-headline">Generated Plan</CardTitle>
+                <CardTitle className="font-headline">Сгенерированный план</CardTitle>
                 <CardDescription>
-                    Preview of your AI-generated project plan.
+                    Предварительный просмотр вашего плана проекта.
                 </CardDescription>
             </div>
             <Button
@@ -107,7 +107,7 @@ export function ProjectPlanner() {
                 disabled={!markdownContent}
             >
                 <Download className="mr-2 h-4 w-4" />
-                Save
+                Сохранить
             </Button>
         </CardHeader>
         <CardContent className="flex-grow">
